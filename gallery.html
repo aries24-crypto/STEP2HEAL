@@ -1,19 +1,12 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-icon-180x180.png">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Gallery | Step2Heal Advanced Physiotherapy Noida</title>
-    <!-- Tailwind CSS -->
+    <title>Gallery | Step2Heal Advanced Physiotherapy and Rehabilitation Centre Noida</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <!-- Alpine.js -->
     <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
-    <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
 
     <style>
         body { font-family: 'Plus Jakarta Sans', sans-serif; overflow-x: hidden; }
@@ -21,83 +14,241 @@
         .nav-blur { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
         [x-cloak] { display: none !important; }
         
-        /* Smooth scale for gallery items */
-        .gallery-item { transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
-        .gallery-item:hover { transform: scale(1.02); }
-        
-        .masonry-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-            grid-auto-rows: 250px;
-            gap: 1.5rem;
-        }
-        
-        .masonry-item-tall { grid-row: span 2; }
-        .masonry-item-wide { grid-column: span 2; }
-
-        @media (max-width: 768px) {
-            .masonry-item-wide { grid-column: span 1; }
-            .masonry-grid { grid-auto-rows: 200px; }
-        }
-
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
+            from { opacity: 0; transform: translateY(12px); }
             to { opacity: 1; transform: translateY(0); }
         }
         .animate-fade { animation: fadeIn 0.4s ease-out forwards; }
 
-        /* Instagram Embed Styling */
-        .instagram-container {
-            min-height: 600px;
-            background: #fafafa;
-            border-radius: 2rem;
-            overflow: hidden;
+        .instagram-container { min-height: 600px; background: #fafafa; border-radius: 2rem; overflow: hidden; }
+
+        /* Keep gallery styling local to the content and viewer. */
+        .s2h-gallery, .s2h-viewer {
+            --ink: #0d3b44;
+            --aqua: #087b74;
+            --coral: #ffa78d;
+            --gap: clamp(12px, 1.6vw, 22px);
+        }
+        .s2h-gallery {
+            max-width: 80rem;
+            margin-inline: auto;
+            padding: 0 1rem clamp(48px, 6vw, 88px);
+            color: var(--ink);
+        }
+        :is(.s2h-gallery,.s2h-viewer) button:focus-visible {
+            outline: 3px solid #ff966f; outline-offset: 3px;
+        }
+        .s2h-gallery svg, .s2h-viewer svg {
+            display: block; width: 20px; height: 20px; flex: none;
+            stroke: currentColor; stroke-width: 1.8; fill: none;
+            stroke-linejoin: round; stroke-linecap: round;
+        }
+        .s2h-round {
+            display: inline-grid; place-items: center; flex: none;
+            width: 44px; height: 44px; border-radius: 50%;
+            border: 1px solid #ffffff50; color: white;
+            transition: background .2s, color .2s;
+        }
+        .s2h-round:hover, .s2h-round:focus-visible { background: white; color: var(--ink); }
+        .s2h-feature {
+            position: relative; isolation: isolate; overflow: hidden;
+            background: radial-gradient(ellipse at 80% 60%, #176965, transparent 55%), #0b3941;
+            border-radius: 26px; color: white;
+            padding: clamp(26px, 3.5vw, 54px);
+            display: grid; grid-template-columns: 46% 54%;
+            grid-template-rows: auto 1fr auto;
+            touch-action: pan-y pinch-zoom;
+        }
+        .s2h-feature::before {
+            content: ''; position: absolute; z-index: -1; width: 100%; height: 190%;
+            left: 21%; top: -29%; opacity: .43; transform: rotate(-32deg);
+            background: repeating-radial-gradient(ellipse at center, transparent 0 17px, #abddd73b 17.5px 18px, transparent 18.5px 23px);
+            mask-image: linear-gradient(90deg, transparent 1%, black 55%);
+        }
+        .s2h-eyebrow, .s2h-chip {
+            display: inline-flex; align-items: center; gap: 10px;
+            font-size: 11px; line-height: 1.5; font-weight: 800;
+            text-transform: uppercase; letter-spacing: .13em;
+        }
+        .s2h-eyebrow { color: #c5efeb; }
+        .s2h-eyebrow svg { color: var(--coral); }
+        .s2h-intro { align-self: center; padding-block: 24px; }
+        .s2h-copy { display: grid; }
+        .s2h-copy > div { grid-area: 1 / 1; }
+        .s2h-intro h3 {
+            font-size: clamp(2rem, 3.55vw, 3.3rem); letter-spacing: -.05em;
+            line-height: 1.1; font-weight: 800; text-wrap: balance;
+        }
+        .s2h-intro p {
+            color: #d5e6e6; font-size: clamp(14px, 1.25vw, 16px); line-height: 1.65;
+            max-width: 40ch; margin-top: 12px;
+        }
+        .s2h-open {
+            display: inline-flex; align-items: center; gap: 8px; min-height: 40px;
+            color: var(--coral); font-size: 14px; font-weight: 700; margin-top: 10px;
+        }
+        .s2h-open:hover { color: white; }
+        .s2h-open svg { width: 17px; height: 17px; }
+        .s2h-controls { display: flex; align-items: center; gap: 9px; }
+        .s2h-pips { display: flex; margin-inline: 6px; }
+        .s2h-pips button { padding: 0 5px; min-width: 24px; min-height: 44px; }
+        .s2h-pips button::before {
+            content: ''; display: block; width: 8px; height: 8px; margin: auto;
+            background: #ffffff66; border-radius: 6px; transition: width .24s;
+        }
+        .s2h-pips button:hover::before { background: white; }
+        .s2h-pips [aria-current=true]::before { width: 28px; background: var(--coral); }
+        .s2h-stage {
+            grid-area: 1 / 2 / 4 / 3; display: grid; place-items: center;
+            height: clamp(295px, 28vw, 365px); align-self: center;
+            position: relative; isolation: isolate;
+        }
+        .s2h-print {
+            position: absolute; max-width: 94%; max-height: 100%;
+            border-radius: 13px; background: white; padding: 5px;
+            box-shadow: 0 14px 36px #00171f55;
+            transition: transform .28s;
+        }
+        .s2h-print img {
+            display: block; height: auto; width: auto;
+            max-height: calc(clamp(295px, 28vw, 365px) - 10px);
+            border-radius: 9px; object-fit: contain;
+        }
+        .s2h-print.s2h-back {
+            width: 42%; height: 80%; z-index: -1; opacity: .76;
+            transform: translateX(-44%) rotate(-11deg);
+        }
+        .s2h-back img { width: 100%; height: 100%; object-fit: cover; }
+        .s2h-print.s2h-right { transform: translateX(44%) rotate(11deg); }
+        .s2h-back:hover { opacity: 1; }
+        .s2h-front { animation: s2h-appear .35s ease; }
+        .s2h-front:hover { transform: translateY(-4px); }
+        .s2h-front img { min-width: 100px; }
+        .s2h-front:focus-visible { z-index: 1; }
+        @keyframes s2h-appear { from { opacity: .35; transform: translateY(5px); } }
+        .s2h-list { container-type: inline-size; scroll-margin-top: 100px; }
+        .s2h-feature + .s2h-list { margin-top: clamp(34px, 4vw, 60px); }
+        .s2h-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+        .s2h-heading h2 { font-weight: 800; font-size: clamp(22px, 2.2vw, 32px); letter-spacing: -.04em; }
+        .s2h-heading span { color: #536672; font-weight: 600; font-size: 14px; }
+        .s2h-grid {
+            --cols: 2; --unit: calc((100cqw + var(--gap)) / var(--cols) - var(--gap));
+            display: grid; grid-template-columns: repeat(var(--cols), minmax(0,1fr));
+            gap: calc(var(--gap) + 8px) var(--gap);
+        }
+        @container (min-width: 670px) { .s2h-grid { --cols: 3; } }
+        @container (min-width: 1000px) { .s2h-grid { --cols: 4; } }
+        .s2h-tile { display: flex; flex-direction: column; min-width: 0; text-align: left; border-radius: 16px; }
+        .s2h-wide { grid-column: span 2; }
+        .s2h-photo {
+            width: 100%; position: relative; overflow: hidden; isolation: isolate;
+            border-radius: clamp(11px, 1.3vw, 19px);
+            height: calc(var(--unit) * 1.25); background: #edf3f3;
+        }
+        .s2h-photo::after {
+            content: ''; position: absolute; pointer-events: none; inset: 0;
+            border: 1px solid #0d3b4414; border-radius: inherit;
+        }
+        .s2h-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+        .s2h-photo img.s2h-fit { object-fit: contain; }
+        .s2h-photo img.s2h-blur { position: absolute; z-index: -1; inset: 0; filter: blur(25px); transform: scale(1.3); opacity: .38; }
+        .s2h-zoom, .s2h-play {
+            position: absolute; display: grid; place-items: center; border-radius: 50%;
+            background: #ffffffed; color: var(--ink); box-shadow: 0 3px 14px #00171f24;
+        }
+        .s2h-zoom { right: 12px; bottom: 12px; height: 36px; width: 36px; opacity: 0; transition: opacity .2s; }
+        .s2h-play { top: 50%; left: 50%; transform: translate(-50%,-50%); width: 50px; height: 50px; }
+        .s2h-play svg { fill: currentColor; }
+        .s2h-caption { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 9px; margin-top: 11px; font-size: clamp(13px,1.18vw,16px); line-height: 1.4; font-weight: 700; }
+        .s2h-special { color: #a03d26; background: #ffede6; padding: 3px 8px; font-size: 11px; font-weight: 800; border-radius: 50px; }
+        @media (hover:hover) {
+            .s2h-tile:hover img:not(.s2h-fit,.s2h-blur) { transform: scale(1.045); }
+            .s2h-tile:hover .s2h-zoom { opacity: 1; }
+            .s2h-tile:hover { color: var(--aqua); }
+        }
+        .s2h-tile:focus-visible .s2h-zoom { opacity: 1; }
+        .s2h-empty { text-align: center; padding: 32px; background: #eef6f5; border-radius: 16px; }
+        .s2h-empty button { display: block; margin: 12px auto 0; color: var(--aqua); font-weight: 700; }
+
+        /* Shared controls for the inline carousel and full-screen viewer. */
+        .s2h-slider { border-radius: 22px; background: var(--ink); padding: 16px; color: white; }
+        .s2h-toolbar, .s2h-info {
+            display: flex; align-items: center; justify-content: space-between; gap: 12px;
+            font-size: 14px; font-weight: 700;
+        }
+        .s2h-media {
+            display: flex; justify-content: center; align-items: center;
+            min-height: 0; width: 100%; touch-action: pan-y pinch-zoom;
+        }
+        .s2h-media :is(button,video,img) { width: 100%; height: 100%; object-fit: contain; border-radius: 10px; }
+        .s2h-slider .s2h-media { height: min(65vh, 660px); }
+        .s2h-media button { cursor: zoom-in; }
+        .s2h-info { max-width: 970px; margin: 0 auto; padding: 18px 0 4px; text-align: center; width: 100%; }
+        .s2h-info h3 { font-size: clamp(16px,1.6vw,22px); font-weight: 800; line-height: 1.3; margin: 4px 0; }
+        .s2h-info p { font-weight: 500; color: #d6e0e3; line-height: 1.45; }
+        .s2h-info > div { flex: 1; }
+        .s2h-chip { color: var(--coral); }
+        .s2h-viewer {
+            position: fixed; inset: 0; margin: 0; border: 0; width: 100%;
+            height: 100%; height: 100dvh; max-width: none; max-height: none;
+            color: white; padding: clamp(12px, 2vw, 28px); background: #04181cf7;
+        }
+        .s2h-viewer[open] { display: grid; grid-template-rows: auto minmax(0,1fr) auto; gap: 12px; }
+        .s2h-viewer::backdrop { background: #061417d6; }
+        html:has(.s2h-viewer[open]) { overflow: hidden; }
+        .s2h-toolbar > span { margin-right: auto; }
+        .s2h-share { display: inline-flex; align-items: center; gap: 8px; padding: 10px 14px; min-height: 44px; border-radius: 24px; background: #ffffff16; }
+        .s2h-share:hover { background: #ffffff30; }
+        .s2h-toolbar input { background: #ffffff1c; color: white; padding: 8px; min-width: 0; max-width: 40vw; }
+        .s2h-viewer .s2h-media img { width: auto; height: auto; max-height: 100%; max-width: 100%; }
+        .s2h-viewer .s2h-info { padding-top: 0; }
+        @media (max-width: 760px) {
+            .s2h-feature { border-radius: 20px; grid-template-columns: minmax(0,1fr); grid-template-rows: auto auto auto auto; text-align: center; padding: 24px 14px 17px; }
+            .s2h-eyebrow { justify-content: center; font-size: 10px; letter-spacing: .09em; gap: 7px; }
+            .s2h-stage { grid-area: 2 / 1; height: clamp(224px, 68vw, 320px); margin: 24px auto 0; width: min(100%, 460px); }
+            .s2h-print img { max-height: calc(clamp(224px, 68vw, 320px) - 10px); }
+            .s2h-print { padding: 4px; }
+            .s2h-print.s2h-back { height: 74%; }
+            .s2h-intro { padding: 22px 0 0; }
+            .s2h-intro h3 { font-size: clamp(22px, 5.9vw, 30px); }
+            .s2h-intro p { margin: 8px auto 0; line-height: 1.5; }
+            .s2h-open { margin: 2px 0 7px; font-size: 13px; }
+            .s2h-controls { justify-content: center; gap: 4px; }
+            .s2h-info { gap: 7px; }
+            .s2h-heading span { font-size: 12px; }
+            .s2h-slider { padding: 10px; }
+            .s2h-slider .s2h-media { height: min(116vw, 58vh); }
+            .s2h-info p { font-size: 12px; }
+            .s2h-caption { margin-top: 7px; }
+        }
+        @media (max-width: 370px) {
+            .s2h-pips { margin-inline: 0; }
+            .s2h-pips button { min-width: 20px; padding: 0 4px; }
+            .s2h-pips [aria-current=true]::before { width: 17px; }
+            .s2h-toolbar { font-size: 12px; gap: 6px; }
+        }
+        @media (max-height: 490px) {
+            .s2h-viewer { padding: 6px 12px; }
+            .s2h-viewer[open] { gap: 4px; }
+            .s2h-viewer .s2h-info :is(p,span) { display: none; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .s2h-gallery *, .s2h-viewer * { animation: none !important; transition: none !important; }
         }
     </style>
 </head>
-<body class="bg-white text-gray-900 selection:bg-teal-100 selection:text-[#0d3b44]" 
-      x-data="{ 
-        scrolled: false, 
-        mobileMenu: false,
-        activeCategory: 'All',
-        modalOpen: false,
-        selectedImage: null,
-        whatsappLink: 'https://wa.me/919773960242?text=Hi%20Step2Heal!%20%F0%9F%91%8B%20I\'d%20like%20to%20book%20a%20physiotherapy%20session.%20Could%20you%20please%20share%20the%20available%20slots%3F%20Thank%20you!',
-        categories: ['All', 'Clinic', 'Treatments', 'Instagram', 'Results', 'Posts'],
-        items: [
-            { id: 1, category: 'Clinic', title: 'Waiting Area', size: 'tall', url: '2025-09-28 (1).jpg', desc: 'Our comfortable waiting space designed for patient ease.' },
-            { id: 2, category: 'Treatments', title: 'Our Services', size: 'tall', url: '2025-09-28 (2).jpg', desc: 'List of the services offered by Step2Heal.' },
-            { id: 3, category: 'Clinic', title: 'Therapy Hall View', size: 'wide', url: '2025-09-28.jpg', desc: 'A spacious, well-lit environment encouraging active recovery and movement.' },
-            { id: 4, category: 'Posts', title: 'LinkedIn Updates', size: 'wide', url: 'ChatGPT Image Apr 21, 2026, 06_11_40 PM.png', desc: 'Step2Heal\'s Banner on LinkedIn sharing our clinical journey.' },
-            { id: 5, category: 'Treatments', title: 'Free Camp', size: 'normal', url: 'WhatsApp Image 2026-01-15 at 12.35.44.jpeg', desc: 'We offer free physiotherapy camps, follow us on Instagram for latest information and updates regarding Physiotherapy camps (@pt_step2heal).' },
-            { id: 6, category: 'Clinic', title: 'Logo', size: 'normal', url: 'WhatsApp Image 2026-04-21 at 17.24.20.jpeg', desc: 'Step2Heal\'s Official Logo.' },
-            { id: 7, category: 'Treatments', title: 'At 9th Royal Challenges Cup', size: 'wide', url: 'WhatsApp Image 2026-05-01 at 17.16.41.jpeg', desc: 'Honoured to be a part of the 9th ROYAL CHALLENGES CUP. Keeping fighters strong, flexible and injury-free!' },
-            { id: 8, category: 'Treatments', title: 'At Noida Chase by WeChaser', size: 'normal', url: 'WhatsApp Image 2026-05-01 at 17.16.43.jpeg', desc: 'Noida chase 10km/5km/2km Run. Team Step2Heal acted as Recovery partner for this amazing event.' },
-            { id: 9, category: 'Clinic', title: 'Inside Step2Heal', size: 'tall', url: 'WhatsApp Image 2026-05-01 at 17.18.09 (1).jpeg', desc: 'Inside Step2Heal Clinic interiors.' },
-            { id: 10, category: 'Clinic', title: 'Dr. Megha Yadav(PT)', size: 'normal', url: 'WhatsApp Image 2026-05-01 at 17.18.09 (2).jpeg', desc: 'Dr. Megha Yadav(PT) - Consultant Physiotherapist and Co-Founder of Step2Heal.' },
-            { id: 11, category: 'Clinic', title: 'Dr. Saijal Mathuria(PT)', size: 'normal', url: 'WhatsApp Image 2026-05-01 at 17.20.33.jpeg', desc: 'Dr. Saijal Mathuria(PT) - Consultant Physiotherapist and Co-Founder of Step2Heal.' },
-            { id: 12, category: 'Posts', title: 'Night View', size: 'tall', url: 'b1113011-2f24-4a6a-a7e9-0d5823ec1386.jpg', desc: 'Shared on our social media: Night View of Clinic from Outside.' },
-            { id: 13, category: 'Clinic', title: 'Step2Heal Clinic Front View', size: 'normal', url: 'download (3).jpg', desc: 'Daylight View of Clinic from Outside.' },
-            { id: 14, category: 'Posts', title: 'Cerebral Palsy', size: 'normal', url: 'download (2).jpg', desc: 'About Cerebral Palsy.' }
-        ],
-        get filteredItems() {
-            if (this.activeCategory === 'All') return this.items;
-            if (this.activeCategory === 'Instagram') return []; 
-            return this.items.filter(i => i.category === this.activeCategory);
-        },
-        openLightbox(img) {
-            this.selectedImage = img;
-            this.modalOpen = true;
-        }
-      }" @scroll.window="scrolled = (window.pageYOffset > 20)">
+<body class="bg-slate-50/50 text-gray-900 selection:bg-teal-100 selection:text-[#0d3b44]"
+      x-data="galleryApp()" @hashchange.window="syncLink()" @touchcancel.window="touch = null" @visibilitychange.document="pageVisible = !document.hidden">
 
-    <!-- Navbar -->
-    <nav :class="scrolled ? 'shadow-sm py-2 bg-white/90' : 'py-5 bg-transparent'" 
-          class="fixed w-full z-[60] transition-all duration-300 nav-blur">
+    <!-- HEADER / NAVIGATION (Do NOT modify, replace, remove, or restyle) -->
+    <nav x-data="{ scrolled: false }" 
+         @scroll.window="scrolled = (window.pageYOffset > 50)"
+         :class="scrolled ? 'shadow-sm py-2 bg-white/90' : 'py-5 bg-transparent'" 
+         class="fixed w-full z-[60] transition-all duration-300 nav-blur">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center">
                 <div class="flex items-center gap-4 group cursor-pointer" onclick="window.location.href='index.html'">
-                    <img src="WhatsApp_Image_2026-04-21_at_17.24.20-removebg-preview.png" alt="Step2Heal Logo" class="h-14 w-auto object-contain">
+                    <img src="WhatsApp_Image_2026-04-21_at_17.24.20-removebg-preview.png" alt="Step2Heal Logo" class="h-14 w-auto object-contain" onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=200'">
                     <div class="flex flex-col leading-none">
                         <span class="font-extrabold text-xl text-[#0d3b44] tracking-tight">Step2Heal</span>
                         <span class="text-[10px] italic font-semibold text-orange-500 mt-1">Where every step matters</span>
@@ -105,7 +256,7 @@
                 </div>
 
                 <div class="hidden md:flex space-x-8 items-center">
-                    <a href="home.html" class="text-sm font-bold text-gray-600 hover:text-teal-600 transition-colors">Home</a>
+                    <a href="/" class="text-sm font-bold text-gray-600 hover:text-teal-600 transition-colors">Home</a>
                     <a href="services.html" class="text-sm font-bold text-gray-600 hover:text-teal-600 transition-colors">Services</a>
                     <a href="founders.html" class="text-sm font-bold text-gray-600 hover:text-teal-600 transition-colors">Founders</a>
                     <a href="gallery.html" class="text-sm font-bold text-teal-600">Gallery</a>
@@ -115,17 +266,16 @@
                 </div>
 
                 <button @click="mobileMenu = !mobileMenu" class="md:hidden p-2 text-[#0d3b44]">
-                    <i data-lucide="menu" x-show="!mobileMenu"></i>
-                    <i data-lucide="x" x-show="mobileMenu"></i>
+                    <svg x-show="!mobileMenu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                    <svg x-show="mobileMenu" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" x2="6" y1="6" y2="18"/><line x1="6" x2="18" y1="6" y2="18"/></svg>
                 </button>
             </div>
         </div>
     </nav>
 
-    <!-- Mobile Menu -->
     <div x-show="mobileMenu" x-transition x-cloak class="fixed inset-0 z-[55] bg-white pt-24 px-8 md:hidden">
         <div class="flex flex-col space-y-6 text-center">
-            <a href="home.html" class="text-2xl font-bold">Home</a>
+            <a href="/" class="text-2xl font-bold">Home</a>
             <a href="services.html" class="text-2xl font-bold">Services</a>
             <a href="founders.html" class="text-2xl font-bold">Founders</a>
             <a href="gallery.html" class="text-2xl font-bold text-teal-600">Gallery</a>
@@ -135,35 +285,211 @@
         </div>
     </div>
 
-    <!-- Hero Section -->
-    <header class="gallery-gradient pt-32 pb-12 md:pt-48 md:pb-20">
+    <!-- MAIN BANNER & HEADINGS -->
+    <header class="gallery-gradient pt-32 pb-10 md:pt-48 md:pb-12">
         <div class="max-w-7xl mx-auto px-4 text-center">
             <span class="inline-block px-4 py-1.5 rounded-full bg-teal-100 text-teal-700 text-[10px] font-black uppercase tracking-widest mb-6 animate-fade">Visual Experience</span>
             <h1 class="text-4xl md:text-6xl lg:text-7xl font-black text-[#0d3b44] leading-tight tracking-tighter mb-6">
                 Inside <span class="text-teal-600">Step2Heal</span>.
             </h1>
-            <p class="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto font-medium mb-12 leading-relaxed">
+            <p class="text-lg md:text-xl text-gray-500 max-w-2xl mx-auto font-medium mb-10 leading-relaxed">
                 Take a look at our clinical environment, equipment, and the journey toward movement and recovery in Noida.
             </p>
             
-            <!-- Category Filter -->
+            <!-- Category Filters -->
             <div class="flex flex-wrap items-center justify-center gap-3">
                 <template x-for="cat in categories" :key="cat">
                     <button 
-                        @click="activeCategory = cat"
-                        :class="activeCategory === cat ? 'bg-[#0d3b44] text-white shadow-xl scale-105' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-100'"
+                        @click="changeCategory(cat)"
+                        :class="activeCategory === cat ? 'bg-[#0d3b44] text-white shadow-xl scale-105' : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200/60'"
                         class="px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-300 flex items-center gap-2"
                     >
-                        <!-- Inline SVG for Instagram inside button -->
                         <svg x-show="cat === 'Instagram'" xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
                         <span x-text="cat"></span>
                     </button>
                 </template>
             </div>
+
+            <!-- View Modes (Grid vs. Horizontal Carousel) -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mt-10" x-show="activeCategory !== 'Instagram'">
+                <span class="text-xs font-bold text-gray-400 uppercase tracking-widest">Select Layout Style:</span>
+                <div class="inline-flex p-1 bg-gray-100/80 rounded-2xl border border-gray-200/50 backdrop-blur-sm shadow-sm">
+                    <button 
+                        @click="viewMode = 'grid'" 
+                        :class="viewMode === 'grid' ? 'bg-[#0d3b44] text-white shadow-md' : 'text-gray-600 hover:text-gray-900'"
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+                        <span>Modern Grid</span>
+                    </button>
+                    <button 
+                        @click="viewMode = 'carousel'; carouselIndex = 0;" 
+                        :class="viewMode === 'carousel' ? 'bg-[#0d3b44] text-white shadow-md' : 'text-gray-600 hover:text-gray-900'"
+                        class="flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-black transition-all"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="12" y2="12"/><line x1="18" x2="22" y1="16" y2="16"/></svg>
+                        <span>Carousel View</span>
+                    </button>
+                </div>
+            </div>
         </div>
     </header>
 
-    <!-- Instagram Feed Section (Conditional) -->
+    <main class="s2h-gallery" x-cloak x-show="activeCategory !== 'Instagram'">
+        <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+            <symbol id="s2h-prev" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></symbol>
+            <symbol id="s2h-next" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+            <symbol id="s2h-start" viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></symbol>
+            <symbol id="s2h-stop" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="3"/></symbol>
+            <symbol id="s2h-expand" viewBox="0 0 24 24"><path d="M15 4h5v5M20 15v5h-5M9 20H4v-5M4 9V4h5"/></symbol>
+        </svg>
+
+        <!-- Highlights use the same records as the grid, including Special posts. -->
+        <section class="s2h-feature" aria-roledescription="carousel" aria-labelledby="highlight-title"
+                 x-ref="feature" x-show="activeCategory === 'All' && viewMode === 'grid'"
+                 @pointerenter="hovered = $event.pointerType === 'mouse'" @pointerleave="hovered = false"
+                 @focusin="focused = $event.target.matches(':focus-visible')" @focusout="focused = false"
+                 @keydown.left.prevent="moveFeature(-1)" @keydown.right.prevent="moveFeature(1)"
+                 @touchstart.passive="touchStart($event)" @touchend.passive="swipe($event, 'feature')">
+            <h2 id="highlight-title" class="s2h-eyebrow">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M10 3c1 6 2 8 8 9-6 1-7 3-8 9-1-6-2-8-8-9 6-1 7-3 8-9Zm9-2v6m-3-3h6"/></svg>
+                Clinic Highlights &amp; Achievements
+            </h2>
+            <div class="s2h-intro" :aria-live="paused || focused ? 'polite' : 'off'" aria-atomic="true">
+                <!-- Stack captions in one cell to reserve the tallest slide's space. -->
+                <div class="s2h-copy">
+                    <template x-for="(slide,i) in featuredItems" :key="slide.id">
+                        <div :style="{ visibility: i === featuredIndex ? 'visible' : 'hidden' }">
+                            <h3 x-text="slide.title"></h3>
+                            <p x-text="slide.desc"></p>
+                        </div>
+                    </template>
+                </div>
+                <button class="s2h-open" @click="openViewer(feature,true)">
+                    View full image <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></svg>
+                </button>
+            </div>
+            <div class="s2h-stage">
+                <template x-for="offset in [-1,1]" :key="offset">
+                    <button class="s2h-print s2h-back" :class="{'s2h-right':offset === 1}" tabindex="-1"
+                            :aria-label="'Show ' + nearby(offset).title" @click="moveFeature(offset)">
+                        <img :src="nearby(offset).url" @error="imageError($event)" alt="">
+                    </button>
+                </template>
+                <template x-for="slide in [feature]" :key="slide.id">
+                    <button class="s2h-print s2h-front" @click="openViewer(slide,true)" :aria-label="'Enlarge ' + slide.title">
+                        <img :src="slide.url" :alt="slide.title" @error="imageError($event)" fetchpriority="high">
+                    </button>
+                </template>
+            </div>
+            <div class="s2h-controls">
+                <button class="s2h-round" aria-label="Previous highlight" @click="moveFeature(-1)"><svg aria-hidden="true"><use href="#s2h-prev"/></svg></button>
+                <button class="s2h-round" aria-label="Next highlight" @click="moveFeature(1)"><svg aria-hidden="true"><use href="#s2h-next"/></svg></button>
+                <div class="s2h-pips">
+                    <template x-for="(slide,i) in featuredItems" :key="slide.id">
+                        <button :aria-label="'Show highlight ' + (i+1) + ' of ' + featuredItems.length + ', ' + slide.title"
+                                :aria-current="i === featuredIndex" @click="moveFeature(i - featuredIndex)"></button>
+                    </template>
+                </div>
+                <button class="s2h-round" :aria-label="paused ? 'Play highlights' : 'Pause highlights'"
+                        @click="paused = !paused; hovered = false; focused = false; resetTimer()">
+                    <svg aria-hidden="true"><use :href="paused ? '#s2h-start' : '#s2h-stop'"/></svg>
+                </button>
+            </div>
+        </section>
+
+        <section class="s2h-list" aria-labelledby="gallery-heading">
+            <div class="s2h-heading" aria-live="polite" aria-atomic="true">
+                <h2 id="gallery-heading" x-text="activeCategory === 'All' ? 'Photos & videos' : activeCategory"></h2>
+                <span x-text="viewMode === 'grid' ? countLabel : (carouselIndex + 1) + ' / ' + filteredItems.length"></span>
+            </div>
+            <div x-show="!filteredItems.length" class="s2h-empty">
+                No media in this category yet.
+                <button @click="changeCategory('All')">Show all photos and videos</button>
+            </div>
+            <template x-if="viewMode === 'grid'">
+                <div class="s2h-grid">
+                    <template x-for="item in filteredItems" :key="item.id">
+                        <button class="s2h-tile" :class="{'s2h-wide': item.wide}"
+                                :aria-label="item.title + ', ' + item.category" @click="openViewer(item)">
+                            <span class="s2h-photo">
+                                <template x-if="item.fit">
+                                    <img loading="lazy" class="s2h-blur" :src="item.url" @error="imageError($event)" alt="">
+                                </template>
+                                <img loading="lazy" decoding="async" :class="{'s2h-fit':item.fit}" alt=""
+                                     :src="item.type === 'video' ? item.poster : item.url" @error="imageError($event)">
+                                <span x-show="item.type === 'video'" class="s2h-play"><svg aria-hidden="true"><use href="#s2h-start"/></svg></span>
+                                <span class="s2h-zoom"><svg aria-hidden="true"><use href="#s2h-expand"/></svg></span>
+                            </span>
+                            <span class="s2h-caption">
+                                <span x-text="item.title"></span>
+                                <span class="s2h-special" x-show="item.category === 'Special'">Special</span>
+                            </span>
+                        </button>
+                    </template>
+                </div>
+            </template>
+
+            <template x-if="viewMode === 'carousel' && current">
+                <div class="s2h-slider" role="region" aria-label="Gallery" aria-roledescription="carousel"
+                     @keydown.left="slideKey($event,-1)" @keydown.right="slideKey($event,1)">
+                    <div class="s2h-media" @touchstart.passive="touchStart($event)" @touchend.passive="swipe($event,'carousel')">
+                        <template x-if="current?.type === 'video'">
+                            <video controls playsinline preload="metadata" :src="current?.url" :poster="current?.poster" :aria-label="current?.title" @error="videoError($event)"></video>
+                        </template>
+                        <template x-if="current && current.type !== 'video'">
+                            <button @click="openViewer(current)" :aria-label="'Enlarge ' + current?.title">
+                                <img :src="current?.url" :alt="current?.title" @error="imageError($event)">
+                            </button>
+                        </template>
+                    </div>
+                    <div class="s2h-info">
+                        <button x-show="filteredItems.length > 1" class="s2h-round" @click="step(-1)" aria-label="Previous item"><svg aria-hidden="true"><use href="#s2h-prev"/></svg></button>
+                        <div aria-live="polite">
+                            <span class="s2h-chip" x-text="current?.category"></span>
+                            <h3 x-text="current?.title"></h3>
+                            <p x-text="current?.desc"></p>
+                        </div>
+                        <button x-show="filteredItems.length > 1" class="s2h-round" @click="step(1)" aria-label="Next item"><svg aria-hidden="true"><use href="#s2h-next"/></svg></button>
+                    </div>
+                </div>
+            </template>
+        </section>
+    </main>
+
+    <dialog class="s2h-viewer" x-ref="viewer" aria-labelledby="viewer-title"
+            @cancel.prevent="closeViewer()" @click.self="closeViewer()" @keydown="viewerKey($event)">
+        <div class="s2h-toolbar">
+            <span x-text="(viewerIndex + 1) + ' / ' + viewerItems.length"></span>
+            <input x-show="manualLink" readonly :value="manualLink" x-ref="manual" aria-label="Select and copy link">
+            <button class="s2h-share" @click="copyLink()">
+                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 14 4-4M8 10l-3 3a4.3 4.3 0 0 0 6 6l3-3M16 14l3-3a4.3 4.3 0 0 0-6-6l-3 3"/></svg>
+                <span aria-live="polite" x-text="copied ? 'Copied!' : 'Copy link'"></span>
+            </button>
+            <button class="s2h-round" autofocus @click="closeViewer()" aria-label="Close viewer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+            </button>
+        </div>
+        <div class="s2h-media" @click.self="closeViewer()" @touchstart.passive="touchStart($event)" @touchend.passive="swipe($event,'viewer')">
+            <template x-if="selected?.type === 'video'">
+                <video controls playsinline autoplay :src="selected?.url" :aria-label="selected?.title" @error="videoError($event)"></video>
+            </template>
+            <template x-if="selected && selected.type !== 'video'">
+                <img :src="selected?.url" :alt="selected?.title" @error="imageError($event)">
+            </template>
+        </div>
+        <div class="s2h-info">
+            <button class="s2h-round" x-show="viewerItems.length > 1" @click="seek(viewerIndex-1)" aria-label="Previous image"><svg aria-hidden="true"><use href="#s2h-prev"/></svg></button>
+            <div aria-live="polite">
+                <span class="s2h-chip" x-text="selected?.category"></span>
+                <h3 id="viewer-title" x-text="selected?.title"></h3>
+                <p x-text="selected?.desc"></p>
+            </div>
+            <button class="s2h-round" x-show="viewerItems.length > 1" @click="seek(viewerIndex+1)" aria-label="Next image"><svg aria-hidden="true"><use href="#s2h-next"/></svg></button>
+        </div>
+    </dialog>
+
+    <!-- INSTAGRAM EMBED SECTION (Do NOT modify) -->
     <section x-show="activeCategory === 'Instagram' || activeCategory === 'All'" 
              x-transition:enter="transition ease-out duration-500"
              x-transition:enter-start="opacity-0 translate-y-4"
@@ -180,7 +506,6 @@
             </a>
         </div>
         
-        <!-- Instagram Embed Container -->
         <div class="instagram-container shadow-inner border border-gray-100 p-1 md:p-4 bg-gray-50">
             <iframe 
                 src="https://www.instagram.com/pt_step2heal/embed" 
@@ -192,90 +517,6 @@
         </div>
     </section>
 
-    <!-- Gallery Grid -->
-    <main class="max-w-7xl mx-auto px-4 pb-24" x-show="activeCategory !== 'Instagram'">
-        <div class="masonry-grid">
-            <template x-for="item in filteredItems" :key="item.id">
-                <div 
-                    class="gallery-item relative rounded-[2rem] overflow-hidden cursor-pointer group shadow-sm bg-gray-100"
-                    :class="{ 'masonry-item-tall': item.size === 'tall', 'masonry-item-wide': item.size === 'wide' }"
-                    @click="openLightbox(item)"
-                >
-                    <img :src="item.url" :alt="item.title" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
-                    
-                    <!-- Overlay -->
-                    <div class="absolute inset-0 bg-gradient-to-t from-[#0d3b44]/90 via-[#0d3b44]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-8">
-                        <span class="text-teal-400 text-[10px] font-black uppercase tracking-widest mb-1" x-text="item.category"></span>
-                        <h3 class="text-white font-bold text-xl" x-text="item.title"></h3>
-                        <div class="mt-4 flex items-center text-white/70 text-xs font-medium">
-                            <i data-lucide="maximize-2" class="w-4 h-4 mr-2"></i> Click to enlarge
-                        </div>
-                    </div>
-                </div>
-            </template>
-        </div>
-
-        <!-- Call to Action -->
-        <div class="mt-24 bg-[#0d3b44] rounded-[3rem] p-8 md:p-16 text-center text-white overflow-hidden relative">
-            <div class="relative z-10">
-                <h2 class="text-3xl md:text-5xl font-black mb-6">Ready to start your recovery?</h2>
-                <p class="text-teal-100/70 text-lg mb-10 max-w-xl mx-auto">Visit our Advanced Physiotherapy centre in Noida for a personalized assessment.</p>
-                <div class="flex flex-col sm:flex-row justify-center gap-4">
-                    <a :href="whatsappLink" class="bg-teal-500 hover:bg-teal-400 text-white px-10 py-4 rounded-2xl font-bold transition-all shadow-xl shadow-teal-900/20">Book Session Now</a>
-                    <a href="tel:+919773960242" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 px-10 py-4 rounded-2xl font-bold transition-all">Call Clinic</a>
-                </div>
-            </div>
-            <div class="absolute -right-20 -top-20 w-80 h-80 bg-teal-500/10 rounded-full blur-3xl"></div>
-        </div>
-    </main>
-
-    <!-- Lightbox Modal -->
-    <div 
-        x-show="modalOpen" 
-        x-cloak 
-        class="fixed inset-0 z-[100] flex items-center justify-center p-4 md:p-10"
-        @keydown.escape.window="modalOpen = false"
-    >
-        <div class="absolute inset-0 bg-black/95 transition-opacity" x-show="modalOpen" x-transition.opacity @click="modalOpen = false"></div>
-        
-        <div class="relative max-w-5xl w-full bg-white rounded-[2.5rem] overflow-hidden shadow-2xl flex flex-col md:flex-row"
-             x-show="modalOpen"
-             x-transition:enter="transition ease-out duration-300"
-             x-transition:enter-start="opacity-0 scale-95"
-             x-transition:enter-end="opacity-100 scale-100">
-            
-            <button @click="modalOpen = false" class="absolute top-6 right-6 z-20 bg-black/20 hover:bg-black/40 text-white p-2 rounded-full backdrop-blur-md">
-                <i data-lucide="x"></i>
-            </button>
-            
-            <div class="w-full md:w-2/3 bg-gray-100 flex items-center justify-center h-[40vh] md:h-[70vh]">
-                <img :src="selectedImage?.url" :alt="selectedImage?.title" class="w-full h-full object-cover">
-            </div>
-            
-            <div class="w-full md:w-1/3 p-8 md:p-12 flex flex-col justify-center space-y-6">
-                <div>
-                    <span class="text-teal-600 text-xs font-black uppercase tracking-widest" x-text="selectedImage?.category"></span>
-                    <h2 class="text-3xl font-black text-[#0d3b44] mt-2" x-text="selectedImage?.title"></h2>
-                </div>
-                <p class="text-gray-500 leading-relaxed" x-text="selectedImage?.desc"></p>
-                
-                <div class="pt-6 border-t border-gray-100 flex items-center gap-4">
-                    <div class="w-12 h-12 rounded-full bg-teal-50 flex items-center justify-center">
-                        <i data-lucide="shield-check" class="text-teal-600"></i>
-                    </div>
-                    <div>
-                        <p class="text-sm font-bold text-[#0d3b44]">Clinical Excellence</p>
-                        <p class="text-xs text-gray-400">Step2Heal Quality Care</p>
-                    </div>
-                </div>
-                
-                <a :href="whatsappLink" class="mt-4 inline-flex items-center justify-center bg-teal-600 text-white px-6 py-3 rounded-xl font-bold hover:bg-teal-700 transition-all text-center">
-                    Book Session
-                </a>
-            </div>
-        </div>
-    </div>
-
     <!-- Footer -->
     <footer class="bg-white py-12 border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4">
@@ -284,14 +525,15 @@
                     <img src="WhatsApp_Image_2026-04-21_at_17.24.20-removebg-preview.png" alt="S2H Logo" class="h-10 w-auto opacity-80">
                     <div class="flex flex-col">
                         <span class="font-bold text-[#0d3b44]">Step2Heal</span>
-                        <span class="text-[9px] text-gray-400 uppercase tracking-wider">Advanced Physiotherapy</span>
+                        <span class="text-[9px] text-gray-400 uppercase tracking-wider">Advanced Physiotherapy and Rehabilitation Centre</span>
                     </div>
                 </div>
                 <div class="flex flex-wrap justify-center gap-8 text-sm font-semibold text-gray-500">
-                    <a href="index.html" class="hover:text-teal-600 transition-colors">Home</a>
-                    <a href="services.html" class="hover:text-teal-600 transition-colors">Services</a>
+                    <a href="/" class="hover:text-teal-600 transition-colors">Home</a>
                     <a href="founders.html" class="hover:text-teal-600 transition-colors">Founders</a>
+                    <a href="services.html" class="hover:text-teal-600 transition-colors">Services</a>
                     <a href="blog.html" class="hover:text-teal-600 transition-colors">Blog</a>
+                    <a href="contact.html" class="hover:text-teal-600 transition-colors">Contact</a>
                 </div>
                 <div class="flex gap-5">
                     <a href="https://www.instagram.com/pt_step2heal/" target="_blank" class="w-10 h-10 rounded-full bg-gray-50 flex items-center justify-center text-gray-400 hover:bg-teal-50 hover:text-teal-600 transition-all" title="Instagram">
@@ -308,13 +550,205 @@
                     </a>
                 </div>
             </div>
-            <p class="text-center text-gray-400 text-[10px] uppercase tracking-widest mt-12 font-bold">© 2026 Step2Heal Advanced Physiotherapy and Rehabilation Centre Noida. All rights reserved.</p>
+            <p class="text-center text-gray-400 text-[10px] uppercase tracking-widest mt-12">© 2026 Step2Heal Advanced Physiotherapy and Rehabilitation Centre. All Rights Reserved.</p>
         </div>
     </footer>
 
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            lucide.createIcons();
+        document.addEventListener('alpine:init', () => {
+            Alpine.data('galleryApp', () => ({
+                mobileMenu: false,
+                whatsappLink: 'https://wa.me/919773960242?text=Hello%20Step2Heal%21%20I%20visited%20your%20online%20gallery%20and%20would%20like%20to%20schedule%20an%20advanced%20physiotherapy%20or%20rehabilitation%20consultation.%20Please%20share%20your%20available%20appointment%20slots%20for%20the%20Noida%20centre.%20Thank%20you%21',
+                activeCategory: 'All',
+                viewMode: 'grid',
+                carouselIndex: 0,
+                items: [
+                    { id: 1, category: 'Clinic', title: 'Waiting Area', url: '2025-09-28 (1).jpg', desc: 'Our comfortable waiting space.' },
+                    { id: 3, category: 'Clinic', title: 'Therapy Hall View', url: '2025-09-28.jpg', desc: 'A look inside our treatment space at Step2Heal in Noida.' },
+                    { id: 25, category: 'Special', fit: true, title: 'Step into 2027', url: 'Step into 2027.png', desc: 'Wishing you a year of easier movement, steady progress and more time for the things you love.' },
+                    { id: 23, category: 'Videos', type: 'video', poster: 'WhatsApp Image 2026-05-01 at 17.18.09 (1).jpeg', title: 'Clinic Virtual Tour', url: 'WhatsApp Video 2026-05-15 at 09.30.13.webm', desc: 'Take a video tour of Step2Heal in Noida.' },
+                    { id: 7, category: 'Treatments', fit: true, wide: true, title: 'At 9th Royal Challenges Cup', url: 'WhatsApp Image 2026-05-01 at 17.16.41.jpeg', desc: 'Our team at the 9th Royal Challenges Cup.' },
+                    { id: 10, category: 'Clinic', title: 'Dr. Megha Yadav (PT)', url: 'WhatsApp Image 2026-05-01 at 17.18.09 (2).jpeg', desc: 'Co-Founder.' },
+                    { id: 11, category: 'Clinic', title: 'Dr. Saijal Mathuria (PT)', url: 'WhatsApp Image 2026-05-01 at 17.20.33.jpeg', desc: 'Co-Founder.' },
+                    { id: 9, category: 'Clinic', title: 'Inside Step2Heal', url: 'WhatsApp Image 2026-05-01 at 17.18.09 (1).jpeg', desc: 'Clinic interiors.' },
+                    { id: 13, category: 'Clinic', title: 'Front View', url: 'download (3).jpg', desc: 'Daylight view.' },
+                    { id: 8, category: 'Treatments', title: 'At Noida Chase', url: 'WhatsApp Image 2026-05-01 at 17.16.43.jpeg', desc: 'Step2Heal joined Noida Chase as a recovery partner.' },
+                    { id: 12, category: 'Posts', title: 'Night View', url: 'b1113011-2f24-4a6a-a7e9-0d5823ec1386.jpg', desc: 'Night view.' },
+                    { id: 20, category: 'Special', also: 'Posts', fit: true, title: '1st Anniversary', url: 'WhatsApp Image 2026-05-06 at 19.02.30.jpeg', desc: 'Celebrating one year of care with our patients and the Noida community.' },
+                    { id: 5, category: 'Treatments', fit: true, title: 'Free Camp', url: 'WhatsApp Image 2026-01-15 at 12.35.44.jpeg', desc: 'Physiotherapy camps.' },
+                    { id: 2, category: 'Treatments', fit: true, title: 'Our Services', url: '2025-09-28 (2).jpg', desc: 'Services at Step2Heal.' },
+                    { id: 24, category: 'Clinic', fit: true, title: 'Move better, feel better, live better', url: 'ChatGPT Image May 24, 2026, 02_37_56 PM.png', desc: 'Our healing philosophy.' },
+                    { id: 4, category: 'Posts', fit: true, wide: true, title: 'LinkedIn Updates', url: 'ChatGPT Image Apr 21, 2026, 06_11_40 PM.png', desc: 'LinkedIn banner.' },
+                    { id: 14, category: 'Posts', fit: true, title: 'Cerebral Palsy', url: 'download (2).jpg', desc: 'About CP.' },
+                    { id: 6, category: 'Clinic', fit: true, title: 'Logo', url: 'WhatsApp Image 2026-04-21 at 17.24.20.jpeg', desc: 'Official Logo.' }
+                ],
+
+                // Results returns automatically once it has content.
+                get categories() {
+                    return ['All','Clinic','Treatments','Special','Results','Posts','Videos','Instagram']
+                        .filter(cat => cat === 'All' || cat === 'Instagram' || this.items.some(i => i.category === cat));
+                },
+                get filteredItems() {
+                    const cat = this.activeCategory;
+                    return cat === 'All' ? this.items : this.items.filter(i => i.category === cat || i.also === cat);
+                },
+                get current() { return this.filteredItems[this.carouselIndex]; },
+                get countLabel() {
+                    const total = this.filteredItems.length;
+                    return total + (total === 1 ? ' item' : ' items');
+                },
+                changeCategory(cat) {
+                    this.carouselIndex = 0;
+                    this.activeCategory = cat;
+                },
+                wrap(index, length) { return (index % length + length) % length; },
+                step(delta) {
+                    const count = this.filteredItems.length;
+                    if (count) this.carouselIndex = this.wrap(this.carouselIndex + delta, count);
+                },
+                slideKey(e, delta) {
+                    if (e.target.tagName === 'VIDEO') return;
+                    e.preventDefault();
+                    this.step(delta);
+                },
+
+                featuredIds: [25, 20, 7, 3, 8],
+                featuredIndex: 0,
+                get featuredItems() { return this.featuredIds.map(id => this.items.find(i => i.id === id)); },
+                get feature() { return this.featuredItems[this.featuredIndex]; },
+                nearby(delta) {
+                    return this.featuredItems[this.wrap(this.featuredIndex + delta, this.featuredItems.length)];
+                },
+                paused: matchMedia('(prefers-reduced-motion: reduce)').matches,
+                hovered: false,
+                focused: false,
+                visible: false,
+                pageVisible: !document.hidden,
+                timer: null,
+                init() {
+                    this.observer = new IntersectionObserver(([entry]) => {
+                        this.visible = entry.intersectionRatio >= 0.45;
+                    }, {threshold: [0, 0.45]});
+                    this.observer.observe(this.$refs.feature);
+                    this.resetTimer();
+                    this.$nextTick(() => this.syncLink());
+                },
+                destroy() {
+                    this.observer.disconnect();
+                    clearInterval(this.timer);
+                    clearTimeout(this.copyTimeout);
+                },
+                resetTimer() {
+                    clearInterval(this.timer);
+                    if (this.paused) return;
+                    this.timer = setInterval(() => {
+                        if (this.visible && this.pageVisible && !this.hovered && !this.focused &&
+                            !this.modalOpen && !this.mobileMenu && !this.touch) {
+                            this.featuredIndex = (this.featuredIndex + 1) % this.featuredItems.length;
+                        }
+                    }, 7000);
+                },
+                moveFeature(delta) {
+                    this.featuredIndex = this.wrap(this.featuredIndex + delta, this.featuredItems.length);
+                    this.resetTimer();
+                },
+
+                // A native modal traps focus and restores it to the opening control.
+                modalOpen: false,
+                fromFeature: false,
+                viewerIndex: 0,
+                get viewerItems() { return this.fromFeature ? this.featuredItems : this.filteredItems; },
+                get selected() { return this.modalOpen ? this.viewerItems[this.viewerIndex] : null; },
+                openViewer(item, fromFeature = false) {
+                    this.fromFeature = fromFeature;
+                    if (!this.viewerItems.some(i => i.id === item.id)) this.changeCategory('All');
+                    this.$root.querySelector('.s2h-slider video')?.pause();
+                    this.modalOpen = true;
+                    this.seek(this.viewerItems.findIndex(i => i.id === item.id));
+                    if (!this.$refs.viewer.open) this.$refs.viewer.showModal();
+                },
+                seek(index) {
+                    if (!this.modalOpen || !this.viewerItems.length) return;
+                    this.$refs.viewer.querySelector('video')?.pause();
+                    this.viewerIndex = this.wrap(index, this.viewerItems.length);
+                    this.manualLink = '';
+                    this.copied = false;
+                    const hash = '#img-' + this.selected.id;
+                    if (location.hash !== hash) history.replaceState(history.state, '', hash);
+                },
+                closeViewer() {
+                    if (!this.modalOpen) return;
+                    this.$refs.viewer.querySelector('video')?.pause();
+                    if (this.fromFeature) this.featuredIndex = this.viewerIndex;
+                    else if (this.viewMode === 'carousel') this.carouselIndex = this.viewerIndex;
+                    this.modalOpen = false;
+                    this.$refs.viewer.close();
+                    if (location.hash.startsWith('#img-')) history.replaceState(history.state, '', location.href.split('#')[0]);
+                    this.resetTimer();
+                },
+                syncLink() {
+                    const item = this.items.find(i => '#img-' + i.id === location.hash);
+                    if (item) this.openViewer(item);
+                    else this.closeViewer();
+                },
+                viewerKey(e) {
+                    if (['VIDEO','INPUT'].includes(e.target.tagName)) return;
+                    const targets = { ArrowLeft: this.viewerIndex-1, ArrowRight: this.viewerIndex+1,
+                                      Home: 0, End: this.viewerItems.length-1 };
+                    if (!Object.hasOwn(targets, e.key)) return;
+                    e.preventDefault();
+                    this.seek(targets[e.key]);
+                },
+                copied: false,
+                manualLink: '',
+                async copyLink() {
+                    const url = location.protocol === 'file:' ? 'https://step2heal.in/gallery.html' + location.hash : location.href;
+                    try {
+                        await navigator.clipboard.writeText(url);
+                        this.copied = true;
+                        clearTimeout(this.copyTimeout);
+                        this.copyTimeout = setTimeout(() => this.copied = false, 2000);
+                    } catch {
+                        this.manualLink = url;
+                        this.$nextTick(() => this.$refs.manual.select());
+                    }
+                },
+                touch: null,
+                touchStart(e) {
+                    this.touch = e.touches.length === 1 && e.target.tagName !== 'VIDEO' ? e.touches[0] : null;
+                },
+                swipe(e, scope) {
+                    const start = this.touch;
+                    this.touch = null;
+                    if (!start || e.touches.length) return;
+                    const end = e.changedTouches[0];
+                    const dx = start.clientX - end.clientX;
+                    if (Math.abs(dx) < 48 || Math.abs(dx) < 1.5 * Math.abs(start.clientY - end.clientY)) return;
+                    const delta = Math.sign(dx);
+                    if (scope === 'feature') this.moveFeature(delta);
+                    if (scope === 'carousel') this.step(delta);
+                    if (scope === 'viewer') this.seek(this.viewerIndex + delta);
+                },
+
+                // Keep original relative filenames. Standalone previews can load the clinic's own copies.
+                imageError(e) {
+                    const image = e.target;
+                    const src = image.getAttribute('src');
+                    if (!src || src.startsWith('data:')) return;
+                    if (location.protocol === 'file:' && !src.startsWith('https:')) {
+                        image.src = new URL(src, 'https://step2heal.in/').href;
+                        return;
+                    }
+                    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320"><rect width="320" height="320" fill="#edf3f3"/><text x="160" y="165" font-family="sans-serif" font-size="16" text-anchor="middle" fill="#0d3b44">Image unavailable</text></svg>';
+                    image.src = 'data:image/svg+xml,' + encodeURIComponent(svg);
+                },
+                videoError(e) {
+                    const video = e.target;
+                    if (location.protocol === 'file:' && video.src.startsWith('file:')) {
+                        video.src = new URL(video.getAttribute('src'), 'https://step2heal.in/').href;
+                    }
+                }
+            }));
         });
     </script>
 </body>
